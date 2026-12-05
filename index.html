@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDIT PERMATA HATI - Sekolah Dasar Islam Terpadu Modern</title>
+
+    <!-- Google Fonts: Fredoka (Bulat/Playful untuk Judul) & Plus Jakarta Sans (Bersih untuk Teks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        clayBg: '#F0F4FF',
+                        clayBlue: '#3B82F6',
+                        clayGreen: '#10B981',
+                        clayYellow: '#F59E0B',
+                        clayPink: '#EC4899',
+                        clayPurple: '#8B5CF6',
+                        clayOrange: '#F97316'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Efek 3D Claymorphism Warna-Warni -->
+    <style>
+        body {
+            background-color: #F0F4FF;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
+                radial-gradient(at 90% 20%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(16, 185, 129, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+
+        /* Kartu 3D Clay Dasar (Putih) */
+        .clay-card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            box-shadow: 
+                12px 12px 24px rgba(163, 177, 198, 0.35),
+                -8px -8px 20px rgba(255, 255, 255, 0.9),
+                inset 4px 4px 10px rgba(255, 255, 255, 0.8),
+                inset -4px -4px 10px rgba(203, 213, 225, 0.4);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .clay-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 
+                16px 18px 30px rgba(163, 177, 198, 0.45),
+                -10px -10px 24px rgba(255, 255, 255, 1),
+                inset 4px 4px 10px rgba(255, 255, 255, 0.9),
+                inset -4px -4px 10px rgba(203, 213, 225, 0.4);
+        }
+
+        /* Varian Warna 3D Clay */
+        .clay-blue {
+            background: linear-gradient(145deg, #60A5FA, #2563EB);
+            color: white;
+            border-radius: 26px;
+            box-shadow: 
+                10px 10px 20px rgba(37, 99, 235, 0.3),
+                -6px -6px 16px rgba(255, 255, 255, 0.8),
+                inset 4px 4px 8px rgba(147, 197, 253, 0.7),
+                inset -4px -4px 10px rgba(29, 78, 216, 0.6);
+        }
+
+        .clay-green {
+            background: linear-gradient(145deg, #34D399, #059669);
+            color: white;
+            border-radius: 26px;
+            box-shadow: 
+                10px 10px 20px rgba(5, 150, 105, 0.3),
+                -6px -6px 16px rgba(255, 255, 255, 0.8),
+                inset 4px 4px 8px rgba(110, 231, 183, 0.7),
+                inset -4px -4px 10px rgba(4, 120, 87, 0.6);
+        }
+
+        .clay-yellow {
+            background: linear-gradient(145deg, #FBBF24, #D97706);
+            color: white;
+            border-radius: 26px;
+            box-shadow: 
+                10px 10px 20px rgba(217, 119, 6, 0.3),
+                -6px -6px 16px rgba(255, 255, 255, 0.8),
+                inset 4px 4px 8px rgba(253, 230, 138, 0.7),
+                inset -4px -4px 10px rgba(180, 83, 9, 0.6);
+        }
+
+        .clay-pink {
+            background: linear-gradient(145deg, #F472B6, #DB2777);
+            color: white;
+            border-radius: 26px;
+            box-shadow: 
+                10px 10px 20px rgba(219, 39, 119, 0.3),
+                -6px -6px 16px rgba(255, 255, 255, 0.8),
+                inset 4px 4px 8px rgba(251, 207, 232, 0.7),
+                inset -4px -4px 10px rgba(190, 24, 93, 0.6);
+        }
+
+        .clay-purple {
+            background: linear-gradient(145deg, #A78BFA, #7C3AED);
+            color: white;
+            border-radius: 26px;
+            box-shadow: 
+                10px 10px 20px rgba(124, 58, 237, 0.3),
+                -6px -6px 16px rgba(255, 255, 255, 0.8),
+                inset 4px 4px 8px rgba(221, 214, 254, 0.7),
+                inset -4px -4px 10px rgba(109, 40, 217, 0.6);
+        }
+
+        /* Tombol 3D Clay Interaktif */
+        .clay-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            user-select: none;
+        }
+        .clay-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+        }
+        .clay-btn:active {
+            transform: translateY(2px) scale(0.97);
+        }
+
+        /* Input Form Clay Cekung (Inset) */
+        .clay-input {
+            background: #F1F5F9;
+            border-radius: 18px;
+            border: 2px solid transparent;
+            box-shadow: 
+                inset 4px 4px 8px rgba(148, 163, 184, 0.35),
+                inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+            transition: all 0.2s ease;
+        }
+        .clay-input:focus {
+            outline: none;
+            background: #FFFFFF;
+            border-color: #60A5FA;
+            box-shadow: 
+                0 0 0 4px rgba(59, 130, 246, 0.15),
+                inset 2px 2px 5px rgba(148, 163, 184, 0.2);
+        }
+
+        /* Animasi Mengambang 3D */
+        @keyframes float3D {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float3D 4s ease-in-out infinite;
+        }
+        .animate-float-delay {
+            animation: float3D 5s ease-in-out 1.5s infinite;
+        }
+
+        /* Tab Navigation Active State */
+        .nav-pill.active {
+            background: linear-gradient(145deg, #3B82F6, #2563EB);
+            color: white;
+            box-shadow: 
+                4px 4px 10px rgba(37, 99, 235, 0.35),
+                inset 2px 2px 4px rgba(147, 197, 253, 0.7);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F0F4FF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+            border: 2px solid #F0F4FF;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative">
+
+    <!-- NOTIFIKASI TOAST CUSTOM (Pengganti alert) -->
+    <div id="toast-container" class="fixed top-24 right-5 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- NAVBAR / DASBOR ATAS -->
+    <header class="sticky top-0 z-50 px-4 pt-3 pb-2">
+        <nav class="max-w-7xl mx-auto clay-card px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+            <!-- Logo Sekolah -->
+            <a href="#home" onclick="switchMenu('home')" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 clay-green flex items-center justify-center text-white text-2xl font-display font-bold group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-mosque"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-xl sm:text-2xl bg-gradient-to-r from-blue-600 via-emerald-600 to-amber-500 bg-clip-text text-transparent leading-tight">
+                        SDIT PERMATA HATI
+                    </h1>
+                    <p class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-wide">Cerdas • Qur'ani • Berakhlak Mulia</p>
+                </div>
+            </a>
+
+            <!-- Menu Desktop (6 Menu Utama) -->
+            <div class="hidden lg:flex items-center gap-1.5 bg-slate-100/80 p-1.5 rounded-full shadow-inner">
+                <button onclick="switchMenu('home')" data-menu="home" class="nav-pill active px-4 py-2 rounded-full text-sm font-bold text-slate-600 hover:text-blue-600 transition-all">
+                    <i class="fa-solid fa-house mr-1.5"></i>Home
+                </button>
+                <button onclick="switchMenu('profil')" data-menu="profil" class="nav-pill px-4 py-2 rounded-full text-sm font-bold text-slate-600 hover:text-blue-600 transition-all">
+                    <i class="fa-solid fa-school mr-1.5"></i>Profil
+                </button>
+                <button onclick="switchMenu('infografis')" data-menu="infografis" class="nav-pill px-4 py-2 rounded-full text-sm font-bold text-slate-600 hover:text-blue-600 transition-all">
+                    <i class="fa-solid fa-chart-pie mr-1.5"></i>Infografis
+                </button>
+                <button onclick="switchMenu('berita')" data-menu="berita" class="nav-pill px-4 py-2 rounded-full text-sm font-bold text-slate-600 hover:text-blue-600 transition-all">
+                    <i class="fa-solid fa-newspaper mr-1.5"></i>Berita
+                </button>
+                <button onclick="switchMenu('peta')" data-menu="peta" class="nav-pill px-4 py-2 rounded-full text-sm font-bold text-slate-600 hover:text-blue-600 transition-all">
+                    <i class="fa-solid fa-map-location-dot mr-1.5"></i>Peta Sekolah
+                </button>
+                <button onclick="switchMenu('struktur')" data-menu="struktur" class="nav-pill px-4 py-2 rounded-full text-sm font-bold text-slate-600 hover:text-blue-600 transition-all">
+                    <i class="fa-solid fa-sitemap mr-1.5"></i>Struktur Sekolah
+                </button>
+            </div>
+
+            <!-- Pojok Kanan: Dasbor Angin & Tombol Admin Tersembunyi -->
+            <div class="flex items-center gap-2">
+                <!-- Indikator Status Database -->
+                <div id="db-status-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold" title="Status Koneksi Database">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="db-status-text">Cloud Aktif</span>
+                </div>
+
+                <!-- Tombol Admin Mode (Muncul jelas jika sudah login admin) -->
+                <button id="btn-admin-panel-trigger" onclick="openAdminDashboard()" class="hidden clay-purple clay-btn px-4 py-2 text-xs sm:text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Kelola Web</span>
+                </button>
+
+                <!-- DASBOR ANGIN TERSEMBUNYI DI POJOK KANAN -->
+                <!-- Ikon angin halus di pojok kanan atas: Klik 1x untuk info cuaca/angin, Klik 2x (Double Click) atau tahan untuk membuka Login Admin Tersembunyi -->
+                <div class="relative group">
+                    <button id="secret-wind-trigger" 
+                            onclick="handleWindClick()" 
+                            ondblclick="openSecretLoginModal()"
+                            title="Dasbor Angin & Cuaca Sekolah"
+                            class="w-10 h-10 rounded-full bg-sky-50/70 hover:bg-sky-100 text-sky-400/70 hover:text-sky-600 flex items-center justify-center transition-all cursor-pointer border border-sky-100">
+                        <i class="fa-solid fa-wind text-base group-hover:translate-x-0.5 transition-transform"></i>
+                    </button>
+                    <!-- Tooltip kecil info angin -->
+                    <div id="wind-popover" class="hidden absolute right-0 mt-2 w-56 clay-card p-3 text-xs z-50 border border-sky-100">
+                        <div class="flex items-center justify-between text-sky-600 font-bold mb-1">
+                            <span><i class="fa-solid fa-wind mr-1"></i>Dasbor Angin</span>
+                            <span class="bg-sky-100 px-2 py-0.5 rounded-full text-[10px]">28°C Cerah</span>
+                        </div>
+                        <p class="text-slate-500 leading-relaxed">Angin sepoi-sepoi 12 km/j di lingkungan SDIT PERMATA HATI.</p>
+                        <p class="text-[10px] text-slate-400 mt-1.5 italic">*Klik 2x ikon angin untuk akses pengelola</p>
+                    </div>
+                </div>
+
+                <!-- Hamburger Menu Mobile -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 clay-blue flex items-center justify-center text-white rounded-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 clay-card p-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button onclick="switchMenu('home'); toggleMobileMenu()" data-menu="home" class="nav-pill active p-3 rounded-2xl text-sm font-bold text-left flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i> Home
+                </button>
+                <button onclick="switchMenu('profil'); toggleMobileMenu()" data-menu="profil" class="nav-pill p-3 rounded-2xl text-sm font-bold text-slate-600 text-left flex items-center gap-2">
+                    <i class="fa-solid fa-school"></i> Profil
+                </button>
+                <button onclick="switchMenu('infografis'); toggleMobileMenu()" data-menu="infografis" class="nav-pill p-3 rounded-2xl text-sm font-bold text-slate-600 text-left flex items-center gap-2">
+                    <i class="fa-solid fa-chart-pie"></i> Infografis
+                </button>
+                <button onclick="switchMenu('berita'); toggleMobileMenu()" data-menu="berita" class="nav-pill p-3 rounded-2xl text-sm font-bold text-slate-600 text-left flex items-center gap-2">
+                    <i class="fa-solid fa-newspaper"></i> Berita
+                </button>
+                <button onclick="switchMenu('peta'); toggleMobileMenu()" data-menu="peta" class="nav-pill p-3 rounded-2xl text-sm font-bold text-slate-600 text-left flex items-center gap-2">
+                    <i class="fa-solid fa-map-location-dot"></i> Peta Sekolah
+                </button>
+                <button onclick="switchMenu('struktur'); toggleMobileMenu()" data-menu="struktur" class="nav-pill p-3 rounded-2xl text-sm font-bold text-slate-600 text-left flex items-center gap-2">
+                    <i class="fa-solid fa-sitemap"></i> Struktur
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA (DINAMIS BERDASARKAN MENU) -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:py-10">
+
+        <!-- ========================================================= -->
+        <!-- 1. MENU HOME                                              -->
+        <!-- ========================================================= -->
+        <section id="section-home" class="menu-section space-y-12">
+            <!-- Hero Banner 3D Clay -->
+            <div class="clay-card p-6 sm:p-12 relative overflow-hidden">
+                <!-- Dekorasi Bola 3D Clay Mengambang -->
+                <div class="hidden md:block absolute -top-10 -right-10 w-44 h-44 clay-yellow rounded-full opacity-80 animate-float"></div>
+                <div class="hidden md:block absolute -bottom-12 right-64 w-32 h-32 clay-pink rounded-full opacity-80 animate-float-delay"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm shadow-sm">
+                            <i class="fa-solid fa-star text-amber-500"></i>
+                            <span id="hero-badge">Penerimaan Peserta Didik Baru (PPDB) Telah Dibuka!</span>
+                        </div>
+                        
+                        <h2 id="hero-title" class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-slate-800 leading-tight">
+                            Membangun Generasi <span class="text-blue-600">Qur'ani</span>, Cerdas & <span class="text-emerald-500">Kreatif</span>
+                        </h2>
+                        
+                        <p id="hero-subtitle" class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            Selamat datang di website resmi <strong>SDIT PERMATA HATI</strong>. Kami memadukan pendidikan karakter Islami, tahfidz Al-Qur'an, serta pembelajaran berbasis teknologi modern dengan suasana belajar yang menyenangkan.
+                        </p>
+
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="switchMenu('profil')" class="clay-blue clay-btn px-7 py-4 font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-rocket"></i> Kenali Sekolah Kami
+                            </button>
+                            <button onclick="switchMenu('berita')" class="clay-yellow clay-btn px-7 py-4 font-display font-bold text-base sm:text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-bullhorn"></i> Info & Berita Terbaru
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi 3D Clay Interaktif di Kanan Hero -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-md">
+                            <div class="clay-green p-6 sm:p-8 text-center space-y-4 animate-float">
+                                <div class="w-24 h-24 mx-auto bg-white/25 backdrop-blur-sm rounded-3xl flex items-center justify-center text-5xl shadow-inner">
+                                    🏫
+                                </div>
+                                <h3 class="font-display font-bold text-2xl">SDIT PERMATA HATI</h3>
+                                <p class="text-emerald-50 text-sm">Lingkungan Belajar Ramah Anak, Berbasis Akhlak & Sains Modern</p>
+                                <div class="grid grid-cols-3 gap-2 pt-2">
+                                    <div class="bg-white/20 rounded-2xl p-2.5">
+                                        <div class="font-display font-bold text-xl" id="home-stat-siswa">450+</div>
+                                        <div class="text-[11px] text-emerald-50">Siswa Aktif</div>
+                                    </div>
+                                    <div class="bg-white/20 rounded-2xl p-2.5">
+                                        <div class="font-display font-bold text-xl" id="home-stat-guru">38</div>
+                                        <div class="text-[11px] text-emerald-50">Guru & Staf</div>
+                                    </div>
+                                    <div class="bg-white/20 rounded-2xl p-2.5">
+                                        <div class="font-display font-bold text-xl">A</div>
+                                        <div class="text-[11px] text-emerald-50">Akreditasi</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Program Unggulan 3D Clay -->
+            <div>
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Keunggulan Kami</span>
+                    <h3 class="font-display font-bold text-3xl text-slate-800 mt-1">Program Unggulan SDIT PERMATA HATI</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="clay-card p-6 text-center space-y-4">
+                        <div class="w-16 h-16 mx-auto clay-green flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-book-quran"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-slate-800">Tahfidz Al-Qur'an</h4>
+                        <p class="text-sm text-slate-600">Target hafalan Juz 30, 29, dan pilihan dengan metode talaqqi yang menyenangkan dan mudah dipahami anak.</p>
+                    </div>
+
+                    <div class="clay-card p-6 text-center space-y-4">
+                        <div class="w-16 h-16 mx-auto clay-blue flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-slate-800">Digital & Sains</h4>
+                        <p class="text-sm text-slate-600">Pengenalan literasi digital, logika coding dasar, dan eksperimen sains interaktif sejak dini.</p>
+                    </div>
+
+                    <div class="clay-card p-6 text-center space-y-4">
+                        <div class="w-16 h-16 mx-auto clay-yellow flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-hands-praying"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-slate-800">Bina Pribadi Islami</h4>
+                        <p class="text-sm text-slate-600">Pembiasaan adab harian, sholat dhuha & dzuhur berjamaah, serta penanaman akhlakul karimah.</p>
+                    </div>
+
+                    <div class="clay-card p-6 text-center space-y-4">
+                        <div class="w-16 h-16 mx-auto clay-pink flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-slate-800">Bakat & Ekskul</h4>
+                        <p class="text-sm text-slate-600">Pramuka SIT, Panahan, Taekwondo, Robotik, Kaligrafi, dan Futsal untuk menggali potensi setiap siswa.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuplikan Berita Terbaru di Home -->
+            <div class="space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Kabar Terbaru Sekolah</h3>
+                        <p class="text-slate-500 text-sm">Kegiatan dan prestasi terkini siswa-siswi SDIT PERMATA HATI</p>
+                    </div>
+                    <button onclick="switchMenu('berita')" class="clay-card px-5 py-2.5 text-sm font-bold text-blue-600 hover:bg-blue-50 flex items-center gap-2">
+                        Lihat Semua Berita <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div id="home-news-preview" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. MENU PROFIL SEKOLAH                                    -->
+        <!-- ========================================================= -->
+        <section id="section-profil" class="menu-section hidden space-y-8">
+            <div class="clay-blue p-8 sm:p-10 text-center space-y-3">
+                <span class="bg-white/20 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Tentang Kami</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl">Profil SDIT PERMATA HATI</h2>
+                <p class="text-blue-100 max-w-2xl mx-auto text-sm sm:text-base">Mengenal lebih dekat sejarah, visi, misi, dan identitas lembaga pendidikan kami.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Kolom Kiri: Sejarah & Identitas -->
+                <div class="lg:col-span-2 clay-card p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 clay-yellow flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-slate-800">Sejarah & Gambaran Umum</h3>
+                    </div>
+                    <p id="profil-sejarah" class="text-slate-600 leading-relaxed whitespace-pre-line">
+                        SDIT PERMATA HATI berdiri dengan semangat menghadirkan pendidikan dasar yang menyeimbangkan kecerdasan intelektual (IPTEK) dan kecerdasan spiritual (IMTAQ). Berlokasi di lingkungan yang asri dan kondusif, SDIT PERMATA HATI terus berinovasi dalam metode pembelajaran aktif, menyenangkan, dan berpusat pada karakter siswa.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-blue-50/80 p-4 rounded-2xl border border-blue-100">
+                            <div class="text-xs font-bold text-blue-600 uppercase">NPSN / Status</div>
+                            <div id="profil-npsn" class="font-display font-bold text-lg text-slate-800 mt-1">10509988 / Swasta Terakreditasi A</div>
+                        </div>
+                        <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-100">
+                            <div class="text-xs font-bold text-emerald-600 uppercase">Kurikulum</div>
+                            <div id="profil-kurikulum" class="font-display font-bold text-lg text-slate-800 mt-1">Kurikulum Merdeka & Khas JSIT</div>
+                        </div>
+                        <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-100">
+                            <div class="text-xs font-bold text-amber-600 uppercase">Alamat Sekolah</div>
+                            <div id="profil-alamat" class="font-semibold text-sm text-slate-800 mt-1">Jl. Pendidikan Islami No. 1, Rimbo Ulu, Kab. Tebo, Jambi</div>
+                        </div>
+                        <div class="bg-purple-50/80 p-4 rounded-2xl border border-purple-100">
+                            <div class="text-xs font-bold text-purple-600 uppercase">Kontak & Email</div>
+                            <div id="profil-kontak" class="font-semibold text-sm text-slate-800 mt-1">info@sditpermatahati.sch.id | (0744) 123456</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Visi & Misi -->
+                <div class="space-y-6">
+                    <div class="clay-green p-6 sm:p-8 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-white/25 rounded-2xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl">Visi Sekolah</h3>
+                        </div>
+                        <p id="profil-visi" class="text-emerald-50 font-medium leading-relaxed italic">
+                            "Terwujudnya Generasi Qur'ani yang Berakhlak Mulia, Cerdas, Kreatif, Mandiri, dan Berwawasan Global."
+                        </p>
+                    </div>
+
+                    <div class="clay-card p-6 sm:p-8 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 clay-pink flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-slate-800">Misi Sekolah</h3>
+                        </div>
+                        <ul id="profil-misi-list" class="space-y-3 text-sm text-slate-600">
+                            <!-- Diisi via JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. MENU INFOGRAFIS SEKOLAH                                -->
+        <!-- ========================================================= -->
+        <section id="section-infografis" class="menu-section hidden space-y-8">
+            <div class="clay-purple p-8 sm:p-10 text-center space-y-3">
+                <span class="bg-white/20 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Data & Statistik</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl">Infografis SDIT PERMATA HATI</h2>
+                <p class="text-purple-100 max-w-2xl mx-auto text-sm sm:text-base">Transparansi data jumlah peserta didik, tenaga pendidik, rombongan belajar, dan fasilitas sekolah.</p>
+            </div>
+
+            <!-- 4 Kartu Angka Utama 3D Clay -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="clay-blue p-6 flex items-center justify-between">
+                    <div>
+                        <p class="text-blue-100 text-xs font-bold uppercase">Total Siswa</p>
+                        <h3 id="info-total-siswa" class="font-display font-bold text-4xl mt-1">456</h3>
+                        <p class="text-xs text-blue-100 mt-1">Putra & Putri</p>
+                    </div>
+                    <div class="w-16 h-16 bg-white/20 rounded-3xl flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-children"></i>
+                    </div>
+                </div>
+
+                <div class="clay-green p-6 flex items-center justify-between">
+                    <div>
+                        <p class="text-emerald-100 text-xs font-bold uppercase">Guru & Tendik</p>
+                        <h3 id="info-total-guru" class="font-display font-bold text-4xl mt-1">38</h3>
+                        <p class="text-xs text-emerald-100 mt-1">Tersertifikasi & Kompeten</p>
+                    </div>
+                    <div class="w-16 h-16 bg-white/20 rounded-3xl flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                </div>
+
+                <div class="clay-yellow p-6 flex items-center justify-between">
+                    <div>
+                        <p class="text-amber-100 text-xs font-bold uppercase">Rombel / Kelas</p>
+                        <h3 id="info-total-kelas" class="font-display font-bold text-4xl mt-1">18</h3>
+                        <p class="text-xs text-amber-100 mt-1">Kelas 1 s.d Kelas 6</p>
+                    </div>
+                    <div class="w-16 h-16 bg-white/20 rounded-3xl flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-door-open"></i>
+                    </div>
+                </div>
+
+                <div class="clay-pink p-6 flex items-center justify-between">
+                    <div>
+                        <p class="text-pink-100 text-xs font-bold uppercase">Prestasi Tahun Ini</p>
+                        <h3 id="info-total-prestasi" class="font-display font-bold text-4xl mt-1">42</h3>
+                        <p class="text-xs text-pink-100 mt-1">Tingkat Kab, Prov & Nas</p>
+                    </div>
+                    <div class="w-16 h-16 bg-white/20 rounded-3xl flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grafik Visual 3D Bar & Rasio Gender -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Grafik Batang 3D Jumlah Siswa per Jenjang -->
+                <div class="lg:col-span-8 clay-card p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-slate-800">Sebaran Siswa Per Jenjang Kelas</h3>
+                            <p class="text-xs text-slate-500">Data diperbarui secara real-time oleh admin sekolah</p>
+                        </div>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">Tahun Ajaran Aktif</span>
+                    </div>
+
+                    <div id="infografis-bars-container" class="space-y-4 pt-2">
+                        <!-- Progress bar 3D clay di-render dari JS -->
+                    </div>
+                </div>
+
+                <!-- Rasio Siswa Putra vs Putri & Ekstrakurikuler -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="clay-card p-6 sm:p-8 space-y-5">
+                        <h3 class="font-display font-bold text-xl text-slate-800">Komposisi Gender Siswa</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span class="text-blue-600"><i class="fa-solid fa-child mr-1"></i> Siswa Putra (Ikhwan)</span>
+                                    <span id="info-putra-label">234 (51%)</span>
+                                </div>
+                                <div class="w-full h-5 bg-slate-100 rounded-full p-1 shadow-inner">
+                                    <div id="info-putra-bar" class="h-full clay-blue rounded-full transition-all duration-700" style="width: 51%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-1">
+                                    <span class="text-pink-600"><i class="fa-solid fa-child-dress mr-1"></i> Siswi Putri (Akhwat)</span>
+                                    <span id="info-putri-label">222 (49%)</span>
+                                </div>
+                                <div class="w-full h-5 bg-slate-100 rounded-full p-1 shadow-inner">
+                                    <div id="info-putri-bar" class="h-full clay-pink rounded-full transition-all duration-700" style="width: 49%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100">
+                            <h4 class="font-display font-bold text-base text-slate-700 mb-3">Capaian Hafalan Rata-rata</h4>
+                            <div class="grid grid-cols-2 gap-3 text-center">
+                                <div class="bg-emerald-50 p-3 rounded-2xl">
+                                    <div id="info-hafalan-juz30" class="font-display font-bold text-2xl text-emerald-600">94%</div>
+                                    <div class="text-xs text-slate-600">Tuntas Juz 30</div>
+                                </div>
+                                <div class="bg-amber-50 p-3 rounded-2xl">
+                                    <div id="info-hafalan-juz29" class="font-display font-bold text-2xl text-amber-600">48%</div>
+                                    <div class="text-xs text-slate-600">Lanjut Juz 29</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. MENU BERITA & PENGUMUMAN                               -->
+        <!-- ========================================================= -->
+        <section id="section-berita" class="menu-section hidden space-y-8">
+            <div class="clay-yellow p-8 sm:p-10 text-center space-y-3">
+                <span class="bg-white/20 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Kabar & Informasi</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl">Berita & Agenda Sekolah</h2>
+                <p class="text-amber-50 max-w-2xl mx-auto text-sm sm:text-base">Ikuti informasi kegiatan belajar, prestasi siswa, dan pengumuman resmi SDIT PERMATA HATI.</p>
+            </div>
+
+            <!-- Filter Kategori & Pencarian -->
+            <div class="clay-card p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterNews('Semua')" class="news-filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-blue-600 text-white">Semua</button>
+                    <button onclick="filterNews('Kegiatan')" class="news-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Kegiatan</button>
+                    <button onclick="filterNews('Prestasi')" class="news-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Prestasi</button>
+                    <button onclick="filterNews('Pengumuman')" class="news-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">Pengumuman</button>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-search absolute left-4 top-3.5 text-slate-400 text-sm"></i>
+                    <input type="text" id="news-search-input" onkeyup="renderNewsGrid()" placeholder="Cari berita..." class="clay-input w-full pl-10 pr-4 py-2.5 text-sm">
+                </div>
+            </div>
+
+            <!-- Grid Daftar Berita -->
+            <div id="news-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Diisi otomatis via JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. MENU PETA SEKOLAH INTERAKTIF 3D                         -->
+        <!-- ========================================================= -->
+        <section id="section-peta" class="menu-section hidden space-y-8">
+            <div class="clay-green p-8 sm:p-10 text-center space-y-3">
+                <span class="bg-white/20 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Denah & Lokasi</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl">Peta & Denah 3D SDIT PERMATA HATI</h2>
+                <p class="text-emerald-50 max-w-2xl mx-auto text-sm sm:text-base">Klik pada setiap zona gedung 3D di bawah ini untuk melihat detail fasilitas ruangan sekolah.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Denah Visual 3D Clay Interaktif -->
+                <div class="lg:col-span-8 clay-card p-6 sm:p-8 bg-gradient-to-br from-emerald-50 via-sky-50 to-amber-50">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-display font-bold text-lg text-slate-700"><i class="fa-solid fa-compass text-emerald-600 mr-2"></i>Denah Kawasan Kampus SDIT PERMATA HATI</span>
+                        <span class="text-xs font-bold bg-white px-3 py-1 rounded-full shadow-sm text-slate-500">Klik Gedung untuk Detail</span>
+                    </div>
+
+                    <!-- Grid Denah Blok Gedung 3D -->
+                    <div id="peta-blocks-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 p-4 bg-white/60 rounded-3xl border-2 border-dashed border-emerald-200">
+                        <!-- Diisi via JS -->
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 bg-white/80 p-3 rounded-2xl">
+                        <span><i class="fa-solid fa-arrow-up text-emerald-600 mr-1"></i> Arah Utara: Gerbang Utama & Pos Satpam</span>
+                        <span><i class="fa-solid fa-tree text-emerald-600 mr-1"></i> Area Bebas Asap Rokok & Ramah Anak</span>
+                    </div>
+                </div>
+
+                <!-- Panel Detail Lokasi Terpilih & Google Maps Link -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div id="peta-detail-card" class="clay-card p-6 sm:p-8 space-y-4">
+                        <div id="peta-detail-icon" class="w-16 h-16 clay-green flex items-center justify-center text-3xl">
+                            🕌
+                        </div>
+                        <div>
+                            <span id="peta-detail-kode" class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">ZONA A</span>
+                            <h3 id="peta-detail-nama" class="font-display font-bold text-2xl text-slate-800 mt-2">Masjid Permata Hati</h3>
+                        </div>
+                        <p id="peta-detail-deskripsi" class="text-sm text-slate-600 leading-relaxed">
+                            Pusat kegiatan ibadah sholat berjamaah Dhuha & Dzuhur, halaqoh tahfidz Al-Qur'an, serta pembinaan karakter Islami siswa. Kapasitas 500 jamaah dengan pendingin ruangan.
+                        </p>
+                        <div class="pt-2 border-t border-slate-100">
+                            <div class="text-xs font-bold text-slate-500 mb-2">Fasilitas Tersedia:</div>
+                            <div id="peta-detail-fasilitas" class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-semibold text-slate-700">AC & Sound System</span>
+                                <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-semibold text-slate-700">Tempat Wudhu Terpisah</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Alamat & Navigasi GPS -->
+                    <div class="clay-blue p-6 space-y-3">
+                        <h4 class="font-display font-bold text-lg"><i class="fa-solid fa-location-dot mr-2"></i>Lokasi Geografis</h4>
+                        <p id="peta-alamat-text" class="text-xs text-blue-100 leading-relaxed">
+                            Jl. Pendidikan Islami No. 1, Kec. Rimbo Ulu, Kabupaten Tebo, Provinsi Jambi.
+                        </p>
+                        <a id="peta-gmaps-link" href="https://maps.google.com/?q=Rimbo+Ulu+Tebo+Jambi" target="_blank" class="inline-flex items-center justify-center w-full py-3 bg-white text-blue-600 font-bold text-sm rounded-2xl shadow-md hover:bg-blue-50 transition-colors">
+                            <i class="fa-solid fa-diamond-turn-right mr-2"></i> Buka di Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. MENU STRUKTUR ORGANISASI SEKOLAH                       -->
+        <!-- ========================================================= -->
+        <section id="section-struktur" class="menu-section hidden space-y-8">
+            <div class="clay-pink p-8 sm:p-10 text-center space-y-3">
+                <span class="bg-white/20 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Pimpinan & Pendidik</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl">Struktur Organisasi Sekolah</h2>
+                <p class="text-pink-100 max-w-2xl mx-auto text-sm sm:text-base">Susunan pimpinan yayasan, kepala sekolah, wakil kepala, serta koordinator bidang SDIT PERMATA HATI.</p>
+            </div>
+
+            <!-- Bagan Pimpinan Puncak (Level 1 & 2) -->
+            <div id="struktur-pimpinan-container" class="flex flex-col items-center space-y-6">
+                <!-- Diisi otomatis via JS -->
+            </div>
+
+            <!-- Grid Koordinator & Wali Kelas (Level 3) -->
+            <div class="pt-4">
+                <h3 class="font-display font-bold text-2xl text-center text-slate-800 mb-6">Jajaran Wakil Kepala, Koordinator & Staf</h3>
+                <div id="struktur-staff-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER & PANDUAN DEPLOY GITHUB + VERCEL -->
+    <footer class="mt-16 px-4 pb-8">
+        <div class="max-w-7xl mx-auto clay-card p-6 sm:p-10 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 clay-green flex items-center justify-center text-white text-lg">
+                            <i class="fa-solid fa-mosque"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl text-slate-800">SDIT PERMATA HATI</span>
+                    </div>
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        Mencetak generasi pemimpin masa depan yang hafal Al-Qur'an, berakhlak mulia, dan unggul dalam ilmu pengetahuan & teknologi.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-lg text-slate-800">Navigasi Cepat</h4>
+                    <div class="grid grid-cols-2 gap-2 text-sm text-slate-600">
+                        <button onclick="switchMenu('home')" class="text-left hover:text-blue-600">• Home</button>
+                        <button onclick="switchMenu('profil')" class="text-left hover:text-blue-600">• Profil Sekolah</button>
+                        <button onclick="switchMenu('infografis')" class="text-left hover:text-blue-600">• Infografis Data</button>
+                        <button onclick="switchMenu('berita')" class="text-left hover:text-blue-600">• Berita Terbaru</button>
+                        <button onclick="switchMenu('peta')" class="text-left hover:text-blue-600">• Peta Sekolah</button>
+                        <button onclick="switchMenu('struktur')" class="text-left hover:text-blue-600">• Struktur Sekolah</button>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-lg text-slate-800">Jam Operasional</h4>
+                    <p class="text-sm text-slate-600"><i class="fa-regular fa-clock text-emerald-600 mr-2"></i>Senin - Kamis: 07.15 - 15.30 WIB</p>
+                    <p class="text-sm text-slate-600"><i class="fa-regular fa-clock text-emerald-600 mr-2"></i>Jumat: 07.15 - 11.30 WIB</p>
+                    <div class="pt-2">
+                        <button onclick="openGuideModal()" class="text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-full transition-colors">
+                            <i class="fa-solid fa-book-open mr-1.5"></i> Panduan Setup Firebase, GitHub & Vercel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+                <p>&copy; 2026 SDIT PERMATA HATI. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>Desain 3D Claymorphism • Single-File Cloud Architecture</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: LOGIN ADMIN TERSEMBUNYI (DIAKSES DARI POJOK KANAN DASBOR ANGIN) -->
+    <!-- ===================================================================== -->
+    <div id="modal-secret-login" class="hidden fixed inset-0 z-[90] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="clay-card max-w-md w-full p-6 sm:p-8 space-y-6 relative animate-float">
+            <button onclick="closeModal('modal-secret-login')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-600 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-2">
+                <div class="w-16 h-16 mx-auto clay-purple flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-slate-800">Akses Pengelola Sekolah</h3>
+                <p class="text-xs text-slate-500">Masukkan kredensial admin SDIT PERMATA HATI untuk mengelola konten website.</p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Username / Email Admin</label>
+                    <input type="text" id="admin-user-input" required placeholder="admin@sditpermatahati.sch.id" class="clay-input w-full px-4 py-3 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi (Password)</label>
+                    <input type="password" id="admin-pass-input" required placeholder="••••••••" class="clay-input w-full px-4 py-3 text-sm">
+                </div>
+                
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-[11px] text-amber-800">
+                    <strong>Info Demo Default:</strong><br>
+                    User: <code>admin</code> | Sandi: <code>permatahati2026</code>
+                </div>
+
+                <button type="submit" class="w-full clay-purple clay-btn py-3.5 font-display font-bold text-base">
+                    <i class="fa-solid fa-right-to-bracket mr-2"></i> Masuk ke Dasbor CRUD
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: DASBOR ADMIN CRUD LENGKAP (KELOLA SEMUA MENU)                -->
+    <!-- ===================================================================== -->
+    <div id="modal-admin-dashboard" class="hidden fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 overflow-y-auto">
+        <div class="clay-card max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden bg-slate-50">
+            <!-- Header Dasbor Admin -->
+            <div class="clay-purple p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4 rounded-none rounded-t-[26px]">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 bg-white/20 rounded-2xl flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl">Panel Admin CRUD SDIT PERMATA HATI</h3>
+                        <p class="text-xs text-purple-100">Semua perubahan langsung tersimpan ke Firebase Cloud secara real-time</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="logoutAdmin()" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-xl text-xs font-bold transition-colors">
+                        <i class="fa-solid fa-power-off mr-1"></i> Keluar Admin
+                    </button>
+                    <button onclick="closeModal('modal-admin-dashboard')" class="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center text-white">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab CRUD Admin -->
+            <div class="bg-white px-4 py-3 border-b border-slate-200 flex overflow-x-auto gap-2 shrink-0">
+                <button onclick="switchAdminTab('tab-home-profil')" data-admintab="tab-home-profil" class="admin-tab-btn active px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white whitespace-nowrap">
+                    <i class="fa-solid fa-school mr-1.5"></i>1. Home & Profil
+                </button>
+                <button onclick="switchAdminTab('tab-infografis')" data-admintab="tab-infografis" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 whitespace-nowrap">
+                    <i class="fa-solid fa-chart-pie mr-1.5"></i>2. Infografis Data
+                </button>
+                <button onclick="switchAdminTab('tab-berita')" data-admintab="tab-berita" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 whitespace-nowrap">
+                    <i class="fa-solid fa-newspaper mr-1.5"></i>3. CRUD Berita
+                </button>
+                <button onclick="switchAdminTab('tab-peta')" data-admintab="tab-peta" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 whitespace-nowrap">
+                    <i class="fa-solid fa-map-location-dot mr-1.5"></i>4. CRUD Peta Sekolah
+                </button>
+                <button onclick="switchAdminTab('tab-struktur')" data-admintab="tab-struktur" class="admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 whitespace-nowrap">
+                    <i class="fa-solid fa-sitemap mr-1.5"></i>5. CRUD Struktur
+                </button>
+            </div>
+
+            <!-- Isi Konten Tab Admin (Scrollable) -->
+            <div class="p-4 sm:p-6 overflow-y-auto flex-grow space-y-6">
+
+                <!-- TAB 1: UPDATE HOME & PROFIL -->
+                <div id="tab-home-profil" class="admin-tab-content space-y-6">
+                    <form onsubmit="saveHomeAndProfil(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="clay-card p-5 space-y-4">
+                            <h4 class="font-display font-bold text-lg text-blue-600 border-b pb-2">Pengaturan Halaman Home</h4>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Teks Badge Atas (Pengumuman Singkat)</label>
+                                <input type="text" id="edit-hero-badge" class="clay-input w-full px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Judul Utama Hero</label>
+                                <input type="text" id="edit-hero-title" class="clay-input w-full px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Subjudul / Deskripsi Sambutan</label>
+                                <textarea id="edit-hero-subtitle" rows="3" class="clay-input w-full px-3.5 py-2.5 text-sm"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="clay-card p-5 space-y-4">
+                            <h4 class="font-display font-bold text-lg text-emerald-600 border-b pb-2">Pengaturan Profil, Visi & Misi</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">NPSN & Akreditasi</label>
+                                    <input type="text" id="edit-profil-npsn" class="clay-input w-full px-3.5 py-2 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Kurikulum</label>
+                                    <input type="text" id="edit-profil-kurikulum" class="clay-input w-full px-3.5 py-2 text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Alamat Lengkap</label>
+                                <input type="text" id="edit-profil-alamat" class="clay-input w-full px-3.5 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Kontak & Email</label>
+                                <input type="text" id="edit-profil-kontak" class="clay-input w-full px-3.5 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Visi Sekolah</label>
+                                <textarea id="edit-profil-visi" rows="2" class="clay-input w-full px-3.5 py-2 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Misi Sekolah (Pisahkan tiap poin dengan baris baru / Enter)</label>
+                                <textarea id="edit-profil-misi" rows="4" class="clay-input w-full px-3.5 py-2 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Sejarah Singkat</label>
+                                <textarea id="edit-profil-sejarah" rows="3" class="clay-input w-full px-3.5 py-2 text-sm"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-2 flex justify-end">
+                            <button type="submit" class="clay-blue clay-btn px-8 py-3 font-display font-bold text-sm">
+                                <i class="fa-solid fa-floppy-disk mr-2"></i> Simpan Perubahan Home & Profil
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 2: UPDATE INFOGRAFIS -->
+                <div id="tab-infografis" class="admin-tab-content hidden">
+                    <form onsubmit="saveInfografis(event)" class="clay-card p-6 space-y-6">
+                        <h4 class="font-display font-bold text-lg text-purple-600 border-b pb-2">Update Data Statistik & Infografis Sekolah</h4>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Siswa Putra (Ikhwan)</label>
+                                <input type="number" id="edit-info-putra" class="clay-input w-full px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Siswi Putri (Akhwat)</label>
+                                <input type="number" id="edit-info-putri" class="clay-input w-full px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Jumlah Guru & Staf</label>
+                                <input type="number" id="edit-info-guru" class="clay-input w-full px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Jumlah Rombel/Kelas</label>
+                                <input type="number" id="edit-info-kelas" class="clay-input w-full px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Total Prestasi</label>
+                                <input type="number" id="edit-info-prestasi" class="clay-input w-full px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Tuntas Juz 30 (%)</label>
+                                <input type="number" id="edit-info-juz30" max="100" class="clay-input w-full px-3.5 py-2.5 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Lanjut Juz 29 (%)</label>
+                                <input type="number" id="edit-info-juz29" max="100" class="clay-input w-full px-3.5 py-2.5 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="border-t pt-4">
+                            <label class="block text-xs font-bold text-slate-700 mb-3">Jumlah Siswa Per Jenjang Kelas (Kelas 1 - 6)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
+                                <div>
+                                    <label class="text-[11px] font-bold text-slate-500">Kelas 1</label>
+                                    <input type="number" id="edit-k1" class="clay-input w-full px-3 py-2 text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-[11px] font-bold text-slate-500">Kelas 2</label>
+                                    <input type="number" id="edit-k2" class="clay-input w-full px-3 py-2 text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-[11px] font-bold text-slate-500">Kelas 3</label>
+                                    <input type="number" id="edit-k3" class="clay-input w-full px-3 py-2 text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-[11px] font-bold text-slate-500">Kelas 4</label>
+                                    <input type="number" id="edit-k4" class="clay-input w-full px-3 py-2 text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-[11px] font-bold text-slate-500">Kelas 5</label>
+                                    <input type="number" id="edit-k5" class="clay-input w-full px-3 py-2 text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-[11px] font-bold text-slate-500">Kelas 6</label>
+                                    <input type="number" id="edit-k6" class="clay-input w-full px-3 py-2 text-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="clay-purple clay-btn px-8 py-3 font-display font-bold text-sm">
+                                <i class="fa-solid fa-chart-simple mr-2"></i> Update Infografis Sekarang
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 3: CRUD BERITA -->
+                <div id="tab-berita" class="admin-tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Form Tambah/Edit Berita -->
+                        <form onsubmit="saveNewsItem(event)" class="lg:col-span-5 clay-card p-5 space-y-4 h-fit">
+                            <h4 id="news-form-title" class="font-display font-bold text-lg text-amber-600 border-b pb-2">Tambah Berita Baru</h4>
+                            <input type="hidden" id="edit-news-id">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Judul Berita</label>
+                                <input type="text" id="edit-news-judul" required placeholder="Contoh: Wisuda Tahfidz Angkatan V" class="clay-input w-full px-3.5 py-2 text-sm">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Kategori</label>
+                                    <select id="edit-news-kategori" class="clay-input w-full px-3 py-2 text-sm">
+                                        <option value="Kegiatan">Kegiatan</option>
+                                        <option value="Prestasi">Prestasi</option>
+                                        <option value="Pengumuman">Pengumuman</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+                                    <input type="date" id="edit-news-tanggal" required class="clay-input w-full px-3 py-2 text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">URL Gambar (Opsional)</label>
+                                <input type="url" id="edit-news-gambar" placeholder="https://..." class="clay-input w-full px-3.5 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Isi Berita Lengkap</label>
+                                <textarea id="edit-news-isi" rows="4" required placeholder="Tuliskan detail berita di sini..." class="clay-input w-full px-3.5 py-2 text-sm"></textarea>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="submit" class="flex-grow clay-yellow clay-btn py-2.5 font-display font-bold text-sm">
+                                    <i class="fa-solid fa-paper-plane mr-1"></i> Simpan Berita
+                                </button>
+                                <button type="button" onclick="resetNewsForm()" class="px-4 py-2.5 bg-slate-200 rounded-2xl text-xs font-bold text-slate-700">Batal</button>
+                            </div>
+                        </form>
+
+                        <!-- Daftar Berita untuk Edit / Hapus -->
+                        <div class="lg:col-span-7 clay-card p-5 space-y-4">
+                            <h4 class="font-display font-bold text-lg text-slate-800 border-b pb-2">Daftar Berita Terpublikasi</h4>
+                            <div id="admin-news-list" class="space-y-3 max-h-[450px] overflow-y-auto pr-1">
+                                <!-- Diisi via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: CRUD PETA SEKOLAH -->
+                <div id="tab-peta" class="admin-tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <form onsubmit="savePetaZone(event)" class="lg:col-span-5 clay-card p-5 space-y-4 h-fit">
+                            <h4 id="peta-form-title" class="font-display font-bold text-lg text-emerald-600 border-b pb-2">Tambah / Edit Zona Peta</h4>
+                            <input type="hidden" id="edit-peta-id">
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Kode Zona</label>
+                                    <input type="text" id="edit-peta-kode" required placeholder="ZONA A" class="clay-input w-full px-3 py-2 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Ikon Emoji</label>
+                                    <input type="text" id="edit-peta-ikon" required placeholder="🕌" class="clay-input w-full px-3 py-2 text-sm text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Warna Blok</label>
+                                    <select id="edit-peta-warna" class="clay-input w-full px-2 py-2 text-sm">
+                                        <option value="clay-green">Hijau</option>
+                                        <option value="clay-blue">Biru</option>
+                                        <option value="clay-yellow">Kuning</option>
+                                        <option value="clay-pink">Pink</option>
+                                        <option value="clay-purple">Ungu</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Nama Ruangan / Gedung</label>
+                                <input type="text" id="edit-peta-nama" required placeholder="Masjid Permata Hati" class="clay-input w-full px-3.5 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Deskripsi Ruangan</label>
+                                <textarea id="edit-peta-deskripsi" rows="3" required class="clay-input w-full px-3.5 py-2 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Fasilitas (Pisahkan dengan koma)</label>
+                                <input type="text" id="edit-peta-fasilitas" placeholder="AC, Proyektor, Wi-Fi" class="clay-input w-full px-3.5 py-2 text-sm">
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="submit" class="flex-grow clay-green clay-btn py-2.5 font-display font-bold text-sm">
+                                    <i class="fa-solid fa-map-pin mr-1"></i> Simpan Zona Peta
+                                </button>
+                                <button type="button" onclick="resetPetaForm()" class="px-4 py-2.5 bg-slate-200 rounded-2xl text-xs font-bold text-slate-700">Batal</button>
+                            </div>
+                        </form>
+
+                        <div class="lg:col-span-7 clay-card p-5 space-y-4">
+                            <h4 class="font-display font-bold text-lg text-slate-800 border-b pb-2">Daftar Zona Peta Sekolah</h4>
+                            <div id="admin-peta-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[450px] overflow-y-auto">
+                                <!-- Diisi via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: CRUD STRUKTUR SEKOLAH -->
+                <div id="tab-struktur" class="admin-tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <form onsubmit="saveStrukturMember(event)" class="lg:col-span-5 clay-card p-5 space-y-4 h-fit">
+                            <h4 id="struktur-form-title" class="font-display font-bold text-lg text-pink-600 border-b pb-2">Tambah / Edit Pengurus</h4>
+                            <input type="hidden" id="edit-struktur-id">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap & Gelar</label>
+                                <input type="text" id="edit-struktur-nama" required placeholder="Ustadz Ahmad Fauzi, S.Pd.I., M.Pd." class="clay-input w-full px-3.5 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Jabatan</label>
+                                <input type="text" id="edit-struktur-jabatan" required placeholder="Kepala Sekolah" class="clay-input w-full px-3.5 py-2 text-sm">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Level Hierarki</label>
+                                    <select id="edit-struktur-level" class="clay-input w-full px-3 py-2 text-sm">
+                                        <option value="1">Level 1 (Ketua Yayasan)</option>
+                                        <option value="2">Level 2 (Kepala Sekolah)</option>
+                                        <option value="3" selected>Level 3 (Wakasek / Staf)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-1">Warna Kartu</label>
+                                    <select id="edit-struktur-warna" class="clay-input w-full px-3 py-2 text-sm">
+                                        <option value="clay-blue">Biru</option>
+                                        <option value="clay-green">Hijau</option>
+                                        <option value="clay-yellow">Kuning</option>
+                                        <option value="clay-pink">Pink</option>
+                                        <option value="clay-purple">Ungu</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">NIP / NIY (Opsional)</label>
+                                <input type="text" id="edit-struktur-nip" placeholder="NIY. 201801001" class="clay-input w-full px-3.5 py-2 text-sm">
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="submit" class="flex-grow clay-pink clay-btn py-2.5 font-display font-bold text-sm">
+                                    <i class="fa-solid fa-user-check mr-1"></i> Simpan Anggota
+                                </button>
+                                <button type="button" onclick="resetStrukturForm()" class="px-4 py-2.5 bg-slate-200 rounded-2xl text-xs font-bold text-slate-700">Batal</button>
+                            </div>
+                        </form>
+
+                        <div class="lg:col-span-7 clay-card p-5 space-y-4">
+                            <h4 class="font-display font-bold text-lg text-slate-800 border-b pb-2">Daftar Struktur Organisasi</h4>
+                            <div id="admin-struktur-list" class="space-y-2.5 max-h-[450px] overflow-y-auto">
+                                <!-- Diisi via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: BACA BERITA LENGKAP                                          -->
+    <!-- ===================================================================== -->
+    <div id="modal-read-news" class="hidden fixed inset-0 z-[85] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="clay-card max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 space-y-5 relative">
+            <button onclick="closeModal('modal-read-news')" class="sticky top-0 float-right w-10 h-10 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 hover:text-red-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="space-y-2">
+                <span id="read-news-kategori" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">Kegiatan</span>
+                <h3 id="read-news-judul" class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Judul Berita</h3>
+                <p id="read-news-tanggal" class="text-xs text-slate-400"><i class="fa-regular fa-calendar mr-1"></i> 12 Mei 2026</p>
+            </div>
+            <img id="read-news-img" src="" alt="Gambar Berita" class="w-full h-64 object-cover rounded-3xl shadow-md">
+            <div id="read-news-isi" class="text-slate-600 leading-relaxed text-sm sm:text-base whitespace-pre-line"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: PANDUAN DEPLOY FIREBASE + GITHUB + VERCEL                    -->
+    <!-- ===================================================================== -->
+    <div id="modal-deploy-guide" class="hidden fixed inset-0 z-[95] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="clay-card max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between border-b pb-4">
+                <h3 class="font-display font-bold text-2xl text-slate-800"><i class="fa-solid fa-rocket text-blue-600 mr-2"></i>Panduan Publish ke Firebase, GitHub & Vercel</h3>
+                <button onclick="closeModal('modal-deploy-guide')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-red-100 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+                <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200">
+                    <h4 class="font-bold text-amber-800 mb-1">Langkah 1: Siapkan Firebase Firestore</h4>
+                    <ol class="list-decimal ml-5 space-y-1">
+                        <li>Buka <strong>console.firebase.google.com</strong> dan buat project baru bernama <code>sdit-permata-hati</code>.</li>
+                        <li>Aktifkan menu <strong>Build &gt; Firestore Database</strong> (pilih mode <em>Test Mode</em> atau atur rules agar publik bisa membaca dan menulis).</li>
+                        <li>Aktifkan <strong>Build &gt; Authentication &gt; Sign-in method &gt; Anonymous</strong>.</li>
+                        <li>Buka <strong>Project Settings &gt; Your apps &gt; Web (&lt;/&gt;)</strong>, salin objek <code>firebaseConfig</code> Anda, lalu tempelkan pada variabel <code>MANUAL_FIREBASE_CONFIG</code> di dalam kode <code>index.html</code> ini.</li>
+                    </ol>
+                </div>
+                <div class="p-4 bg-blue-50 rounded-2xl border border-blue-200">
+                    <h4 class="font-bold text-blue-800 mb-1">Langkah 2: Upload Single Code ke GitHub</h4>
+                    <ol class="list-decimal ml-5 space-y-1">
+                        <li>Simpan seluruh kode ini sebagai satu file bernama <strong><code>index.html</code></strong>.</li>
+                        <li>Buat repository baru di <strong>github.com</strong> (misal: <code>web-sdit-permata-hati</code>).</li>
+                        <li>Unggah file <code>index.html</code> tersebut ke repository GitHub Anda dan klik <em>Commit changes</em>.</li>
+                    </ol>
+                </div>
+                <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-200">
+                    <h4 class="font-bold text-emerald-800 mb-1">Langkah 3: Publish Online dengan Vercel</h4>
+                    <ol class="list-decimal ml-5 space-y-1">
+                        <li>Login ke <strong>vercel.com</strong> menggunakan akun GitHub Anda.</li>
+                        <li>Klik <strong>Add New &gt; Project</strong>, lalu pilih repository <code>web-sdit-permata-hati</code>.</li>
+                        <li>Biarkan pengaturan default (Framework Preset: <em>Other</em>) dan klik tombol <strong>Deploy</strong>.</li>
+                        <li>Dalam 30 detik, website SDIT PERMATA HATI siap diakses online!</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPT UTAMA: FIREBASE REAL-TIME + STATE MANAGEMENT + CRUD            -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // KONFIGURASI FIREBASE (Otomatis membaca environment atau isi manual di bawah)
+        // =========================================================================
+        // JIKA ANDA DEPLOY KE GITHUB & VERCEL, GANTI ISI OBJEK DI BAWAH DENGAN CONFIG FIREBASE ANDA:
+        const MANUAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCM7SziAE8gJCJHdLijZ6ELHouO3ZinNao",
+            authDomain: "sdit-permata-hati-bc52d.firebaseapp.com",
+            projectId: "sdit-permata-hati-bc52d",
+            storageBucket: "sdit-permata-hati-bc52d.firebasestorage.app",
+            messagingSenderId: "583524474650",
+            appId: "1:583524474650:web:382721e3c972ba31c8d6a3"
+        };
+
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+            ? JSON.parse(__firebase_config)
+            : (MANUAL_FIREBASE_CONFIG.apiKey ? MANUAL_FIREBASE_CONFIG : null);
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sdit-permata-hati-prod';
+
+        let app = null;
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isFirebaseConnected = false;
+
+        // =========================================================================
+        // DATA DEFAULT AWAL (Tampil langsung sebelum/saat Firebase sinkron)
+        // =========================================================================
+        const DEFAULT_STATE = {
+            settings: {
+                heroBadge: "Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027 Dibuka!",
+                heroTitle: "Membangun Generasi Qur'ani, Cerdas & Kreatif",
+                heroSubtitle: "Selamat datang di website resmi SDIT PERMATA HATI. Kami memadukan pendidikan karakter Islami, tahfidz Al-Qur'an, serta pembelajaran berbasis teknologi modern dengan suasana belajar yang menyenangkan.",
+                npsn: "10509988 / Swasta Terakreditasi A",
+                kurikulum: "Kurikulum Merdeka & Khas JSIT",
+                alamat: "Jl. Pendidikan Islami No. 1, Rimbo Ulu, Kab. Tebo, Jambi",
+                kontak: "info@sditpermatahati.sch.id | (0744) 123456",
+                visi: "Terwujudnya Generasi Qur'ani yang Berakhlak Mulia, Cerdas, Kreatif, Mandiri, dan Berwawasan Global.",
+                misi: "Menyelenggarakan pendidikan Islam terpadu yang menyeimbangkan IMTAQ dan IPTEK.\nMembiasakan peserta didik membaca, menghafal, dan mengamalkan Al-Qur'an sejak dini.\nMengembangkan pembelajaran aktif, kreatif, dan ramah anak berbasis teknologi.\nMembentuk karakter siswa yang disiplin, jujur, peduli sesama, dan cinta tanah air.",
+                sejarah: "SDIT PERMATA HATI didirikan atas prakarsa tokoh masyarakat dan yayasan pendidikan Islam yang peduli terhadap kualitas generasi masa depan. Berawal dari semangat menghadirkan sekolah dasar unggulan yang memadukan nilai-nilai keislaman dan sains modern, SDIT PERMATA HATI kini terus berkembang menjadi salah satu sekolah favorit dan rujukan pendidikan karakter di wilayah kami."
+            },
+            infografis: {
+                putra: 234,
+                putri: 222,
+                guru: 38,
+                kelas: 18,
+                prestasi: 42,
+                juz30: 94,
+                juz29: 48,
+                k1: 82,
+                k2: 78,
+                k3: 76,
+                k4: 75,
+                k5: 73,
+                k6: 72
+            },
+            berita: [
+                {
+                    id: "b1",
+                    judul: "Wisuda Tahfidz Al-Qur'an Juz 30 & 29 Berlangsung Khidmat",
+                    kategori: "Kegiatan",
+                    tanggal: "2026-11-20",
+                    gambar: "https://placehold.co/800x500/10B981/FFFFFF?text=Wisuda+Tahfidz+SDIT+PERMATA+HATI",
+                    isi: "Alhamdulillah, sebanyak 85 siswa-siswi SDIT PERMATA HATI berhasil mengikuti prosesi Wisuda Tahfidz Al-Qur'an dengan penuh haru dan kebanggaan bersama orang tua wali murid. Acara ini dihadiri oleh Ketua Yayasan, Kepala Sekolah, serta jajaran komite sekolah."
+                },
+                {
+                    id: "b2",
+                    judul: "Siswa SDIT PERMATA HATI Raih Juara 1 Olimpiade Sains & Matematika",
+                    kategori: "Prestasi",
+                    tanggal: "2026-11-12",
+                    gambar: "https://placehold.co/800x500/3B82F6/FFFFFF?text=Juara+Olimpiade+Sains",
+                    isi: "Selamat kepada ananda Muhammad Zayd (Kelas 5) yang sukses meraih Medali Emas pada ajang Olimpiade Sains dan Matematika tingkat Kabupaten. Semoga menjadi motivasi bagi seluruh siswa untuk terus berprestasi."
+                },
+                {
+                    id: "b3",
+                    judul: "Jadwal Open House & Observasi Calon Siswa Baru Gelombang 1",
+                    kategori: "Pengumuman",
+                    tanggal: "2026-12-01",
+                    gambar: "https://placehold.co/800x500/F59E0B/FFFFFF?text=Open+House+PPDB+2026",
+                    isi: "Diberitahukan kepada seluruh ayah dan bunda calon wali murid SDIT PERMATA HATI bahwa kegiatan Open House dan Tur Lingkungan Sekolah akan dilaksanakan pada hari Sabtu mendatang pukul 08.00 WIB."
+                }
+            ],
+            peta: [
+                {
+                    id: "p1",
+                    kode: "ZONA A",
+                    ikon: "🕌",
+                    warna: "clay-green",
+                    nama: "Masjid Permata Hati",
+                    deskripsi: "Pusat kegiatan ibadah sholat berjamaah Dhuha & Dzuhur, halaqoh tahfidz Al-Qur'an, serta pembinaan karakter Islami siswa dengan kapasitas 500 jamaah.",
+                    fasilitas: "Full AC, Sound System, Tempat Wudhu Terpisah"
+                },
+                {
+                    id: "p2",
+                    kode: "ZONA B",
+                    ikon: "🏫",
+                    warna: "clay-blue",
+                    nama: "Gedung Kelas Utama (1 - 6)",
+                    deskripsi: "Terdiri dari 18 ruang kelas tematik yang cerah, sirkulasi udara baik, dilengkapi Smart TV pembelajaran interaktif dan loker pribadi siswa.",
+                    fasilitas: "Smart TV, Kipas & AC, Loker Siswa, Pojok Baca"
+                },
+                {
+                    id: "p3",
+                    kode: "ZONA C",
+                    ikon: "💻",
+                    warna: "clay-purple",
+                    nama: "Lab Komputer & Sains",
+                    deskripsi: "Laboratorium modern untuk praktik literasi digital, pengenalan coding anak, serta alat peraga eksperimen IPA terpadu.",
+                    fasilitas: "30 Unit PC Modern, Internet Fiber, Kit Sains"
+                },
+                {
+                    id: "p4",
+                    kode: "ZONA D",
+                    ikon: "📚",
+                    warna: "clay-yellow",
+                    nama: "Perpustakaan Ceria",
+                    deskripsi: "Koleksi ribuan buku cerita Islami, ensiklopedia sains anak, komik edukasi, dan ruang baca lesehan berkarpet empuk.",
+                    fasilitas: "1.500+ Koleksi Buku, Ruang Baca Nyaman, E-Library"
+                },
+                {
+                    id: "p5",
+                    kode: "ZONA E",
+                    ikon: "⚽",
+                    warna: "clay-pink",
+                    nama: "Lapangan Olahraga & Panahan",
+                    deskripsi: "Area olahraga multifungsi untuk upacara bendera, futsal, senam pagi, pramuka SIT, serta arena latihan ekstrakurikuler panahan.",
+                    fasilitas: "Lapangan Futsal, Area Panahan, Tribun Teduh"
+                },
+                {
+                    id: "p6",
+                    kode: "ZONA F",
+                    ikon: "🍱",
+                    warna: "clay-green",
+                    nama: "Kantin Sehat & UKS",
+                    deskripsi: "Menyediakan jajanan sehat, higienis, dan halal tanpa pengawet, berdampingan dengan ruang Unit Kesehatan Sekolah (UKS) yang bersih.",
+                    fasilitas: "Menu Halal & Sehat, Ruang Periksa UKS, Wastafel"
+                }
+            ],
+            struktur: [
+                {
+                    id: "s1",
+                    nama: "H. Abdullah Permata, Lc., M.A.",
+                    jabatan: "Ketua Yayasan Permata Hati",
+                    level: 1,
+                    warna: "clay-yellow",
+                    nip: "Pembina & Penasihat"
+                },
+                {
+                    id: "s2",
+                    nama: "Ustadz Ahmad Fauzi, S.Pd.I., M.Pd.",
+                    jabatan: "Kepala Sekolah SDIT PERMATA HATI",
+                    level: 2,
+                    warna: "clay-green",
+                    nip: "NIY. 201601001"
+                },
+                {
+                    id: "s3",
+                    nama: "Ustadzah Siti Aminah, S.Pd.",
+                    jabatan: "Waka Bidang Kurikulum",
+                    level: 3,
+                    warna: "clay-blue",
+                    nip: "NIY. 201702004"
+                },
+                {
+                    id: "s4",
+                    nama: "Ustadz Muhammad Ridwan, S.Pd.",
+                    jabatan: "Waka Bidang Kesiswaan",
+                    level: 3,
+                    warna: "clay-purple",
+                    nip: "NIY. 201803007"
+                },
+                {
+                    id: "s5",
+                    nama: "Ustadz Hafidz Al-Qur'ani, S.Ag.",
+                    jabatan: "Koordinator Tahfidz & Al-Qur'an",
+                    level: 3,
+                    warna: "clay-green",
+                    nip: "NIY. 201904010"
+                },
+                {
+                    id: "s6",
+                    nama: "Ustadzah Nurul Hidayah, S.E.",
+                    jabatan: "Kepala Tata Usaha & Keuangan",
+                    level: 3,
+                    warna: "clay-pink",
+                    nip: "NIY. 201805012"
+                }
+            ]
+        };
+
+        // State Aplikasi Aktif (Memory + Sinkronisasi Cloud)
+        let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let isAdminLoggedIn = false;
+        let currentNewsFilter = "Semua";
+
+        // =========================================================================
+        // INISIALISASI FIREBASE & REAL-TIME LISTENERS (ATURAN 1, 2, 3)
+        // =========================================================================
+        async function initFirebase() {
+            if (!firebaseConfig) {
+                updateDbBadge(false, "Mode Lokal (Siap Config)");
+                renderAllUI();
+                return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // ATURAN 3: Autentikasi WAJIB selesai sebelum query Firestore
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (!user) return;
+                    currentUser = user;
+                    isFirebaseConnected = true;
+                    updateDbBadge(true, "Firebase Terhubung");
+
+                    // Inisialisasi data awal di Firestore jika belum ada
+                    await seedInitialDataIfEmpty();
+                    // Pasang listener real-time ke koleksi publik
+                    attachFirestoreListeners();
+                });
+
+            } catch (error) {
+                console.error("Firebase Init Error:", error);
+                updateDbBadge(false, "Mode Offline");
+                renderAllUI();
+            }
+        }
+
+        function updateDbBadge(connected, text) {
+            const badge = document.getElementById('db-status-badge');
+            const label = document.getElementById('db-status-text');
+            if (!badge || !label) return;
+            label.textContent = text;
+            if (connected) {
+                badge.className = "hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold";
+            } else {
+                badge.className = "hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold";
+            }
+        }
+
+        // Jalur Firestore Wajib (RULE 1: /artifacts/{appId}/public/data/{collectionName})
+        function getPublicCollection(colName) {
+            return collection(db, 'artifacts', appId, 'public', 'data', colName);
+        }
+        function getPublicDoc(colName, docId) {
+            return doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+        }
+
+        async function seedInitialDataIfEmpty() {
+            if (!currentUser || !db) return;
+            try {
+                const settingsRef = getPublicDoc('school_config', 'main_settings');
+                const snap = await getDoc(settingsRef);
+                if (!snap.exists()) {
+                    await setDoc(settingsRef, DEFAULT_STATE.settings);
+                    await setDoc(getPublicDoc('school_config', 'infografis'), DEFAULT_STATE.infografis);
+
+                    for (const b of DEFAULT_STATE.berita) {
+                        await setDoc(getPublicDoc('berita', b.id), b);
+                    }
+                    for (const p of DEFAULT_STATE.peta) {
+                        await setDoc(getPublicDoc('peta', p.id), p);
+                    }
+                    for (const s of DEFAULT_STATE.struktur) {
+                        await setDoc(getPublicDoc('struktur', s.id), s);
+                    }
+                }
+            } catch (err) {
+                console.warn("Seed check skipped:", err);
+            }
+        }
+
+        function attachFirestoreListeners() {
+            if (!currentUser || !db) return;
+
+            // 1. Listener Settings (Home & Profil)
+            onSnapshot(getPublicDoc('school_config', 'main_settings'), (docSnap) => {
+                if (docSnap.exists()) {
+                    appState.settings = { ...appState.settings, ...docSnap.data() };
+                    renderHomeAndProfil();
+                    if (isAdminLoggedIn) populateAdminForms();
+                }
+            }, (err) => console.error("Settings snapshot error:", err));
+
+            // 2. Listener Infografis
+            onSnapshot(getPublicDoc('school_config', 'infografis'), (docSnap) => {
+                if (docSnap.exists()) {
+                    appState.infografis = { ...appState.infografis, ...docSnap.data() };
+                    renderInfografis();
+                    if (isAdminLoggedIn) populateAdminForms();
+                }
+            }, (err) => console.error("Infografis snapshot error:", err));
+
+            // 3. Listener Berita (RULE 2: Tanpa orderBy/where majemuk, sort di JS)
+            onSnapshot(getPublicCollection('berita'), (querySnap) => {
+                const items = [];
+                querySnap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
+                appState.berita = items;
+                renderNewsGrid();
+                renderHomeNewsPreview();
+                if (isAdminLoggedIn) renderAdminLists();
+            }, (err) => console.error("Berita snapshot error:", err));
+
+            // 4. Listener Peta Sekolah
+            onSnapshot(getPublicCollection('peta'), (querySnap) => {
+                const items = [];
+                querySnap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (a.kode || '').localeCompare(b.kode || ''));
+                appState.peta = items;
+                renderPetaSekolah();
+                if (isAdminLoggedIn) renderAdminLists();
+            }, (err) => console.error("Peta snapshot error:", err));
+
+            // 5. Listener Struktur Sekolah
+            onSnapshot(getPublicCollection('struktur'), (querySnap) => {
+                const items = [];
+                querySnap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => Number(a.level || 3) - Number(b.level || 3));
+                appState.struktur = items;
+                renderStrukturSekolah();
+                if (isAdminLoggedIn) renderAdminLists();
+            }, (err) => console.error("Struktur snapshot error:", err));
+        }
+
+        // =========================================================================
+        // FUNGSI RENDER UI (MENGHUBUNGKAN STATE KE TAMPILAN 3D CLAY)
+        // =========================================================================
+        function renderAllUI() {
+            renderHomeAndProfil();
+            renderInfografis();
+            renderHomeNewsPreview();
+            renderNewsGrid();
+            renderPetaSekolah();
+            renderStrukturSekolah();
+        }
+
+        function renderHomeAndProfil() {
+            const s = appState.settings;
+            document.getElementById('hero-badge').textContent = s.heroBadge;
+            document.getElementById('hero-title').textContent = s.heroTitle;
+            document.getElementById('hero-subtitle').textContent = s.heroSubtitle;
+
+            document.getElementById('profil-sejarah').textContent = s.sejarah;
+            document.getElementById('profil-npsn').textContent = s.npsn;
+            document.getElementById('profil-kurikulum').textContent = s.kurikulum;
+            document.getElementById('profil-alamat').textContent = s.alamat;
+            document.getElementById('profil-kontak').textContent = s.kontak;
+            document.getElementById('profil-visi').textContent = `"${s.visi}"`;
+
+            // Update alamat di Peta juga
+            document.getElementById('peta-alamat-text').textContent = s.alamat;
+
+            // Render list misi
+            const misiLines = (s.misi || "").split('\n').filter(line => line.trim() !== "");
+            const misiContainer = document.getElementById('profil-misi-list');
+            misiContainer.innerHTML = misiLines.map((m, idx) => `
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <span>${m}</span>
+                </li>
+            `).join('');
+        }
+
+        function renderInfografis() {
+            const inf = appState.infografis;
+            const totalSiswa = Number(inf.putra || 0) + Number(inf.putri || 0);
+            const pctPutra = totalSiswa > 0 ? Math.round((inf.putra / totalSiswa) * 100) : 50;
+            const pctPutri = totalSiswa > 0 ? 100 - pctPutra : 50;
+
+            document.getElementById('home-stat-siswa').textContent = `${totalSiswa}+`;
+            document.getElementById('home-stat-guru').textContent = inf.guru;
+
+            document.getElementById('info-total-siswa').textContent = totalSiswa;
+            document.getElementById('info-total-guru').textContent = inf.guru;
+            document.getElementById('info-total-kelas').textContent = inf.kelas;
+            document.getElementById('info-total-prestasi').textContent = inf.prestasi;
+
+            document.getElementById('info-putra-label').textContent = `${inf.putra} (${pctPutra}%)`;
+            document.getElementById('info-putra-bar').style.width = `${pctPutra}%`;
+            document.getElementById('info-putri-label').textContent = `${inf.putri} (${pctPutri}%)`;
+            document.getElementById('info-putri-bar').style.width = `${pctPutri}%`;
+
+            document.getElementById('info-hafalan-juz30').textContent = `${inf.juz30}%`;
+            document.getElementById('info-hafalan-juz29').textContent = `${inf.juz29}%`;
+
+            const jenjang = [
+                { label: "Kelas 1 (Fase A)", val: Number(inf.k1 || 0), color: "clay-blue" },
+                { label: "Kelas 2 (Fase A)", val: Number(inf.k2 || 0), color: "clay-green" },
+                { label: "Kelas 3 (Fase B)", val: Number(inf.k3 || 0), color: "clay-yellow" },
+                { label: "Kelas 4 (Fase B)", val: Number(inf.k4 || 0), color: "clay-pink" },
+                { label: "Kelas 5 (Fase C)", val: Number(inf.k5 || 0), color: "clay-purple" },
+                { label: "Kelas 6 (Fase C)", val: Number(inf.k6 || 0), color: "clay-blue" }
+            ];
+            const maxVal = Math.max(...jenjang.map(j => j.val), 100);
+
+            document.getElementById('infografis-bars-container').innerHTML = jenjang.map(j => {
+                const widthPct = Math.min(100, Math.round((j.val / maxVal) * 100));
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                            <span>${j.label}</span>
+                            <span>${j.val} Siswa</span>
+                        </div>
+                        <div class="w-full h-6 bg-slate-100 rounded-full p-1 shadow-inner">
+                            <div class="h-full ${j.color} rounded-full transition-all duration-700 flex items-center justify-end pr-2 text-[10px] font-bold" style="width: ${widthPct}%">
+                                ${j.val}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderHomeNewsPreview() {
+            const container = document.getElementById('home-news-preview');
+            const top3 = appState.berita.slice(0, 3);
+            container.innerHTML = top3.map(b => createNewsCardHTML(b)).join('');
+        }
+
+        window.filterNews = function(cat) {
+            currentNewsFilter = cat;
+            document.querySelectorAll('.news-filter-btn').forEach(btn => {
+                if (btn.textContent.trim() === cat) {
+                    btn.className = "news-filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-blue-600 text-white shadow-md";
+                } else {
+                    btn.className = "news-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
+                }
+            });
+            renderNewsGrid();
+        };
+
+        window.renderNewsGrid = function() {
+            const container = document.getElementById('news-grid-container');
+            const keyword = (document.getElementById('news-search-input')?.value || '').toLowerCase();
+
+            const filtered = appState.berita.filter(b => {
+                const matchCat = currentNewsFilter === "Semua" || b.kategori === currentNewsFilter;
+                const matchKey = (b.judul || '').toLowerCase().includes(keyword) || (b.isi || '').toLowerCase().includes(keyword);
+                return matchCat && matchKey;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full clay-card p-10 text-center text-slate-500">Tidak ada berita yang ditemukan.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(b => createNewsCardHTML(b)).join('');
+        };
+
+        function createNewsCardHTML(b) {
+            const badgeColor = b.kategori === 'Prestasi' ? 'bg-amber-100 text-amber-800' :
+                               b.kategori === 'Pengumuman' ? 'bg-pink-100 text-pink-800' : 'bg-emerald-100 text-emerald-800';
+            const fallbackImg = `https://placehold.co/800x500/3B82F6/FFFFFF?text=${encodeURIComponent(b.kategori || 'Berita')}`;
+            const imgUrl = b.gambar && b.gambar.trim() !== "" ? b.gambar : fallbackImg;
+
+            return `
+                <article class="clay-card overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-slate-100">
+                            <img src="${imgUrl}" onerror="this.src='${fallbackImg}'" alt="${b.judul}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${badgeColor}">${b.kategori}</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <div class="text-xs text-slate-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i> ${b.tanggal}</div>
+                            <h4 class="font-display font-bold text-lg text-slate-800 line-clamp-2">${b.judul}</h4>
+                            <p class="text-sm text-slate-600 line-clamp-3">${b.isi}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openReadNews('${b.id}')" class="w-full py-2.5 rounded-2xl bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white font-bold text-xs transition-colors">
+                            Baca Selengkapnya <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        window.openReadNews = function(id) {
+            const item = appState.berita.find(b => b.id === id);
+            if (!item) return;
+            const fallbackImg = `https://placehold.co/800x500/3B82F6/FFFFFF?text=${encodeURIComponent(item.kategori || 'Berita')}`;
+            document.getElementById('read-news-kategori').textContent = item.kategori;
+            document.getElementById('read-news-judul').textContent = item.judul;
+            document.getElementById('read-news-tanggal').innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> ${item.tanggal}`;
+            const imgEl = document.getElementById('read-news-img');
+            imgEl.src = item.gambar || fallbackImg;
+            imgEl.onerror = () => { imgEl.src = fallbackImg; };
+            document.getElementById('read-news-isi').textContent = item.isi;
+            document.getElementById('modal-read-news').classList.remove('hidden');
+        };
+
+        function renderPetaSekolah() {
+            const grid = document.getElementById('peta-blocks-grid');
+            grid.innerHTML = appState.peta.map(z => `
+                <button onclick="selectPetaZone('${z.id}')" class="${z.warna || 'clay-green'} clay-btn p-5 text-center flex flex-col items-center justify-center gap-2 min-h-[140px]">
+                    <span class="text-4xl drop-shadow">${z.ikon || '🏫'}</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider bg-white/25 px-2.5 py-0.5 rounded-full">${z.kode}</span>
+                    <span class="font-display font-bold text-sm sm:text-base leading-tight">${z.nama}</span>
+                </button>
+            `).join('');
+
+            if (appState.peta.length > 0) {
+                selectPetaZone(appState.peta[0].id);
+            }
+        }
+
+        window.selectPetaZone = function(id) {
+            const z = appState.peta.find(item => item.id === id);
+            if (!z) return;
+            const iconBox = document.getElementById('peta-detail-icon');
+            iconBox.className = `w-16 h-16 ${z.warna || 'clay-green'} flex items-center justify-center text-3xl`;
+            iconBox.textContent = z.ikon || '🏫';
+            document.getElementById('peta-detail-kode').textContent = z.kode;
+            document.getElementById('peta-detail-nama').textContent = z.nama;
+            document.getElementById('peta-detail-deskripsi').textContent = z.deskripsi;
+
+            const fasList = (z.fasilitas || "").split(',').filter(f => f.trim() !== "");
+            document.getElementById('peta-detail-fasilitas').innerHTML = fasList.map(f => `
+                <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-semibold text-slate-700">${f.trim()}</span>
+            `).join('');
+        };
+
+        function renderStrukturSekolah() {
+            const pimpinanContainer = document.getElementById('struktur-pimpinan-container');
+            const staffGrid = document.getElementById('struktur-staff-grid');
+
+            const level1 = appState.struktur.filter(s => Number(s.level) === 1);
+            const level2 = appState.struktur.filter(s => Number(s.level) === 2);
+            const level3 = appState.struktur.filter(s => Number(s.level) >= 3);
+
+            let topHTML = '';
+            if (level1.length > 0) {
+                topHTML += `<div class="flex flex-wrap justify-center gap-6 w-full">` + level1.map(m => createStrukturCardHTML(m, true)).join('') + `</div>`;
+                topHTML += `<div class="w-1 h-8 bg-slate-300 rounded-full"></div>`;
+            }
+            if (level2.length > 0) {
+                topHTML += `<div class="flex flex-wrap justify-center gap-6 w-full">` + level2.map(m => createStrukturCardHTML(m, true)).join('') + `</div>`;
+            }
+            pimpinanContainer.innerHTML = topHTML;
+
+            staffGrid.innerHTML = level3.map(m => createStrukturCardHTML(m, false)).join('');
+        }
+
+        function createStrukturCardHTML(m, isTop) {
+            const widthClass = isTop ? 'w-full max-w-sm' : 'w-full';
+            return `
+                <div class="clay-card p-6 text-center space-y-3 ${widthClass}">
+                    <div class="w-16 h-16 mx-auto ${m.warna || 'clay-blue'} flex items-center justify-center text-2xl font-display font-bold">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-1">${m.jabatan}</span>
+                        <h4 class="font-display font-bold text-lg text-slate-800">${m.nama}</h4>
+                        <p class="text-xs text-slate-400 mt-1">${m.nip || ''}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // NAVIGASI MENU UTAMA & DASBOR ANGIN TERSEMBUNYI
+        // =========================================================================
+        window.switchMenu = function(menuName) {
+            document.querySelectorAll('.menu-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`section-${menuName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                if (btn.getAttribute('data-menu') === menuName) {
+                    btn.classList.add('active');
+                    btn.classList.remove('text-slate-600');
+                } else {
+                    btn.classList.remove('active');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.toggleMobileMenu = function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+
+        // Interaksi Dasbor Angin di Pojok Kanan
+        let windClickCount = 0;
+        let windClickTimer = null;
+
+        window.handleWindClick = function() {
+            const popover = document.getElementById('wind-popover');
+            popover.classList.toggle('hidden');
+
+            // Mendukung tap 2x cepat di layar sentuh HP maupun double click di desktop
+            windClickCount++;
+            clearTimeout(windClickTimer);
+            if (windClickCount >= 2) {
+                windClickCount = 0;
+                popover.classList.add('hidden');
+                openSecretLoginModal();
+            } else {
+                windClickTimer = setTimeout(() => { windClickCount = 0; }, 450);
+            }
+        };
+
+        window.openSecretLoginModal = function() {
+            if (isAdminLoggedIn) {
+                openAdminDashboard();
+            } else {
+                document.getElementById('modal-secret-login').classList.remove('hidden');
+            }
+        };
+
+        window.closeModal = function(id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        window.openGuideModal = function() {
+            document.getElementById('modal-deploy-guide').classList.remove('hidden');
+        };
+
+        // =========================================================================
+        // SISTEM LOGIN ADMIN & CRUD MANAGEMENT
+        // =========================================================================
+        window.handleAdminLogin = function(e) {
+            e.preventDefault();
+            const user = document.getElementById('admin-user-input').value.trim();
+            const pass = document.getElementById('admin-pass-input').value.trim();
+
+            if ((user === 'admin' || user === 'admin@sditpermatahati.sch.id') && pass === 'permatahati2026') {
+                isAdminLoggedIn = true;
+                closeModal('modal-secret-login');
+                document.getElementById('btn-admin-panel-trigger').classList.remove('hidden');
+                showToast("Selamat datang, Admin SDIT PERMATA HATI!", "success");
+                openAdminDashboard();
+            } else {
+                showToast("Username atau Kata Sandi salah!", "error");
+            }
+        };
+
+        window.logoutAdmin = function() {
+            isAdminLoggedIn = false;
+            document.getElementById('btn-admin-panel-trigger').classList.add('hidden');
+            closeModal('modal-admin-dashboard');
+            showToast("Anda telah keluar dari mode Admin.", "info");
+        };
+
+        window.openAdminDashboard = function() {
+            if (!isAdminLoggedIn) return;
+            populateAdminForms();
+            renderAdminLists();
+            document.getElementById('modal-admin-dashboard').classList.remove('hidden');
+        };
+
+        window.switchAdminTab = function(tabId) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-admintab') === tabId) {
+                    btn.className = "admin-tab-btn active px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white whitespace-nowrap";
+                } else {
+                    btn.className = "admin-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 whitespace-nowrap";
+                }
+            });
+        };
+
+        function populateAdminForms() {
+            const s = appState.settings;
+            document.getElementById('edit-hero-badge').value = s.heroBadge;
+            document.getElementById('edit-hero-title').value = s.heroTitle;
+            document.getElementById('edit-hero-subtitle').value = s.heroSubtitle;
+            document.getElementById('edit-profil-npsn').value = s.npsn;
+            document.getElementById('edit-profil-kurikulum').value = s.kurikulum;
+            document.getElementById('edit-profil-alamat').value = s.alamat;
+            document.getElementById('edit-profil-kontak').value = s.kontak;
+            document.getElementById('edit-profil-visi').value = s.visi;
+            document.getElementById('edit-profil-misi').value = s.misi;
+            document.getElementById('edit-profil-sejarah').value = s.sejarah;
+
+            const inf = appState.infografis;
+            document.getElementById('edit-info-putra').value = inf.putra;
+            document.getElementById('edit-info-putri').value = inf.putri;
+            document.getElementById('edit-info-guru').value = inf.guru;
+            document.getElementById('edit-info-kelas').value = inf.kelas;
+            document.getElementById('edit-info-prestasi').value = inf.prestasi;
+            document.getElementById('edit-info-juz30').value = inf.juz30;
+            document.getElementById('edit-info-juz29').value = inf.juz29;
+            document.getElementById('edit-k1').value = inf.k1;
+            document.getElementById('edit-k2').value = inf.k2;
+            document.getElementById('edit-k3').value = inf.k3;
+            document.getElementById('edit-k4').value = inf.k4;
+            document.getElementById('edit-k5').value = inf.k5;
+            document.getElementById('edit-k6').value = inf.k6;
+        }
+
+        function renderAdminLists() {
+            // List Berita Admin
+            document.getElementById('admin-news-list').innerHTML = appState.berita.map(b => `
+                <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700">${b.kategori} • ${b.tanggal}</span>
+                        <h5 class="font-bold text-sm text-slate-800 mt-1">${b.judul}</h5>
+                    </div>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button onclick="editNewsItem('${b.id}')" class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 hover:bg-amber-200 flex items-center justify-center"><i class="fa-solid fa-pen text-xs"></i></button>
+                        <button onclick="deleteNewsItem('${b.id}')" class="w-8 h-8 rounded-xl bg-red-100 text-red-700 hover:bg-red-200 flex items-center justify-center"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </div>
+                </div>
+            `).join('');
+
+            // List Peta Admin
+            document.getElementById('admin-peta-list').innerHTML = appState.peta.map(p => `
+                <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">${p.ikon}</span>
+                        <div>
+                            <div class="text-[10px] font-bold text-emerald-600">${p.kode}</div>
+                            <div class="font-bold text-xs text-slate-800">${p.nama}</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-1 shrink-0">
+                        <button onclick="editPetaZone('${p.id}')" class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-pen text-[11px]"></i></button>
+                        <button onclick="deletePetaZone('${p.id}')" class="w-7 h-7 rounded-lg bg-red-100 text-red-700 flex items-center justify-center"><i class="fa-solid fa-trash text-[11px]"></i></button>
+                    </div>
+                </div>
+            `).join('');
+
+            // List Struktur Admin
+            document.getElementById('admin-struktur-list').innerHTML = appState.struktur.map(s => `
+                <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-pink-100 text-pink-700">Level ${s.level} • ${s.jabatan}</span>
+                        <h5 class="font-bold text-sm text-slate-800 mt-0.5">${s.nama}</h5>
+                    </div>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button onclick="editStrukturMember('${s.id}')" class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-pen text-xs"></i></button>
+                        <button onclick="deleteStrukturMember('${s.id}')" class="w-8 h-8 rounded-xl bg-red-100 text-red-700 flex items-center justify-center"><i class="fa-solid fa-trash text-xs"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- CRUD 1: SAVE HOME & PROFIL ---
+        window.saveHomeAndProfil = async function(e) {
+            e.preventDefault();
+            const updated = {
+                heroBadge: document.getElementById('edit-hero-badge').value,
+                heroTitle: document.getElementById('edit-hero-title').value,
+                heroSubtitle: document.getElementById('edit-hero-subtitle').value,
+                npsn: document.getElementById('edit-profil-npsn').value,
+                kurikulum: document.getElementById('edit-profil-kurikulum').value,
+                alamat: document.getElementById('edit-profil-alamat').value,
+                kontak: document.getElementById('edit-profil-kontak').value,
+                visi: document.getElementById('edit-profil-visi').value,
+                misi: document.getElementById('edit-profil-misi').value,
+                sejarah: document.getElementById('edit-profil-sejarah').value
+            };
+
+            appState.settings = updated;
+            renderHomeAndProfil();
+
+            if (isFirebaseConnected && currentUser && db) {
+                try {
+                    await setDoc(getPublicDoc('school_config', 'main_settings'), updated);
+                    showToast("Home & Profil tersimpan ke Firebase Cloud!", "success");
+                } catch (err) {
+                    showToast("Gagal sinkron cloud: " + err.message, "error");
+                }
+            } else {
+                showToast("Home & Profil diperbarui (Mode Lokal)!", "success");
+            }
+        };
+
+        // --- CRUD 2: SAVE INFOGRAFIS ---
+        window.saveInfografis = async function(e) {
+            e.preventDefault();
+            const updated = {
+                putra: Number(document.getElementById('edit-info-putra').value),
+                putri: Number(document.getElementById('edit-info-putri').value),
+                guru: Number(document.getElementById('edit-info-guru').value),
+                kelas: Number(document.getElementById('edit-info-kelas').value),
+                prestasi: Number(document.getElementById('edit-info-prestasi').value),
+                juz30: Number(document.getElementById('edit-info-juz30').value),
+                juz29: Number(document.getElementById('edit-info-juz29').value),
+                k1: Number(document.getElementById('edit-k1').value),
+                k2: Number(document.getElementById('edit-k2').value),
+                k3: Number(document.getElementById('edit-k3').value),
+                k4: Number(document.getElementById('edit-k4').value),
+                k5: Number(document.getElementById('edit-k5').value),
+                k6: Number(document.getElementById('edit-k6').value)
+            };
+
+            appState.infografis = updated;
+            renderInfografis();
+
+            if (isFirebaseConnected && currentUser && db) {
+                try {
+                    await setDoc(getPublicDoc('school_config', 'infografis'), updated);
+                    showToast("Data Infografis berhasil diperbarui di Cloud!", "success");
+                } catch (err) {
+                    showToast("Error Firebase: " + err.message, "error");
+                }
+            } else {
+                showToast("Data Infografis diperbarui!", "success");
+            }
+        };
+
+        // --- CRUD 3: BERITA ---
+        window.saveNewsItem = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-news-id').value || `berita_${Date.now()}`;
+            const item = {
+                id,
+                judul: document.getElementById('edit-news-judul').value,
+                kategori: document.getElementById('edit-news-kategori').value,
+                tanggal: document.getElementById('edit-news-tanggal').value,
+                gambar: document.getElementById('edit-news-gambar').value,
+                isi: document.getElementById('edit-news-isi').value
+            };
+
+            if (isFirebaseConnected && currentUser && db) {
+                try {
+                    await setDoc(getPublicDoc('berita', id), item);
+                    showToast("Berita berhasil disimpan ke Cloud!", "success");
+                } catch (err) {
+                    showToast("Error: " + err.message, "error");
+                }
+            } else {
+                const idx = appState.berita.findIndex(b => b.id === id);
+                if (idx >= 0) appState.berita[idx] = item;
+                else appState.berita.unshift(item);
+                renderNewsGrid();
+                renderHomeNewsPreview();
+                renderAdminLists();
+                showToast("Berita berhasil disimpan!", "success");
+            }
+            resetNewsForm();
+        };
+
+        window.editNewsItem = function(id) {
+            const b = appState.berita.find(item => item.id === id);
+            if (!b) return;
+            document.getElementById('news-form-title').textContent = "Edit Berita";
+            document.getElementById('edit-news-id').value = b.id;
+            document.getElementById('edit-news-judul').value = b.judul;
+            document.getElementById('edit-news-kategori').value = b.kategori;
+            document.getElementById('edit-news-tanggal').value = b.tanggal;
+            document.getElementById('edit-news-gambar').value = b.gambar || '';
+            document.getElementById('edit-news-isi').value = b.isi;
+        };
+
+        window.deleteNewsItem = async function(id) {
+            if (isFirebaseConnected && currentUser && db) {
+                try {
+                    await deleteDoc(getPublicDoc('berita', id));
+                    showToast("Berita dihapus dari Cloud.", "info");
+                } catch (err) {
+                    showToast("Gagal menghapus: " + err.message, "error");
+                }
+            } else {
+                appState.berita = appState.berita.filter(b => b.id !== id);
+                renderNewsGrid();
+                renderHomeNewsPreview();
+                renderAdminLists();
+                showToast("Berita dihapus.", "info");
+            }
+        };
+
+        window.resetNewsForm = function() {
+            document.getElementById('news-form-title').textContent = "Tambah Berita Baru";
+            document.getElementById('edit-news-id').value = "";
+            document.getElementById('edit-news-judul').value = "";
+            document.getElementById('edit-news-gambar').value = "";
+            document.getElementById('edit-news-isi').value = "";
+        };
+
+        // --- CRUD 4: PETA SEKOLAH ---
+        window.savePetaZone = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-peta-id').value || `zona_${Date.now()}`;
+            const item = {
+                id,
+                kode: document.getElementById('edit-peta-kode').value,
+                ikon: document.getElementById('edit-peta-ikon').value,
+                warna: document.getElementById('edit-peta-warna').value,
+                nama: document.getElementById('edit-peta-nama').value,
+                deskripsi: document.getElementById('edit-peta-deskripsi').value,
+                fasilitas: document.getElementById('edit-peta-fasilitas').value
+            };
+
+            if (isFirebaseConnected && currentUser && db) {
+                try {
+                    await setDoc(getPublicDoc('peta', id), item);
+                    showToast("Zona Peta disimpan ke Cloud!", "success");
+                } catch (err) {
+                    showToast("Error: " + err.message, "error");
+                }
+            } else {
+                const idx = appState.peta.findIndex(p => p.id === id);
+                if (idx >= 0) appState.peta[idx] = item;
+                else appState.peta.push(item);
+                renderPetaSekolah();
+                renderAdminLists();
+                showToast("Zona Peta disimpan!", "success");
+            }
+            resetPetaForm();
+        };
+
+        window.editPetaZone = function(id) {
+            const p = appState.peta.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('peta-form-title').textContent = "Edit Zona Peta";
+            document.getElementById('edit-peta-id').value = p.id;
+            document.getElementById('edit-peta-kode').value = p.kode;
+            document.getElementById('edit-peta-ikon').value = p.ikon;
+            document.getElementById('edit-peta-warna').value = p.warna;
+            document.getElementById('edit-peta-nama').value = p.nama;
+            document.getElementById('edit-peta-deskripsi').value = p.deskripsi;
+            document.getElementById('edit-peta-fasilitas').value = p.fasilitas;
+        };
+
+        window.deletePetaZone = async function(id) {
+            if (isFirebaseConnected && currentUser && db) {
+                try {
+                    await deleteDoc(getPublicDoc('peta', id));
+                    showToast("Zona Peta dihapus.", "info");
+                } catch (err) {
+                    showToast("Gagal menghapus: " + err.message, "error");
+                }
+            } else {
+                appState.peta = appState.peta.filter(p => p.id !== id);
+                renderPetaSekolah();
+                renderAdminLists();
+                showToast("Zona Peta dihapus.", "info");
+            }
+        };
+
+        window.resetPetaForm = function() {
+            document.getElementById('peta-form-title').textContent = "Tambah / Edit Zona Peta";
+            document.getElementById('edit-peta-id').value = "";
+            document.getElementById('edit-peta-kode').value = "";
+            document.getElementById('edit-peta-ikon').value = "";
+            document.getElementById('edit-peta-nama').value = "";
+            document.getElementById('edit-peta-deskripsi').value = "";
+            document.getElementById('edit-peta-fasilitas').value = "";
+        };
+
+        // --- CRUD 5: STRUKTUR SEKOLAH ---
+        window.saveStrukturMember = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-struktur-id').value || `staf_${Date.now()}`;
+            const item = {
+                id,
+                nama: document.getElementById('edit-struktur-nama').value,
+                jabatan: document.getElementById('edit-struktur-jabatan').value,
+                level: Number(document.getElementById('edit-struktur-level').value),
+                warna: document.getElementById('edit-struktur-warna').value,
+                nip: document.getElementById('edit-struktur-nip').value
+            };
+
+            if (isFirebaseConnected && currentUser && db) {
+                try {
+                    await setDoc(getPublicDoc('struktur', id), item);
+                    showToast("Anggota Struktur disimpan ke Cloud!", "success");
+                } catch (err) {
+                    showToast("Error: " + err.message, "error");
+                }
+            } else {
+                const idx = appState.struktur.findIndex(s => s.id === id);
+                if (idx >= 0) appState.struktur[idx] = item;
+                else appState.struktur.push(item);
+                renderStrukturSekolah();
+                renderAdminLists();
+                showToast("Anggota Struktur disimpan!", "success");
+            }
+            resetStrukturForm();
+        };
+
+        window.editStrukturMember = function(id) {
+            const s = appState.struktur.find(item => item.id === id);
+            if (!s) return;
+            document.getElementById('struktur-form-title').textContent = "Edit Pengurus";
+            document.getElementById('edit-struktur-id').value = s.id;
+            document.getElementById('edit-struktur-nama').value = s.nama;
+            document.getElementById('edit-struktur-jabatan').value = s.jabatan;
+            document.getElementById('edit-struktur-level').value = s.level;
+            document.getElementById('edit-struktur-warna').value = s.warna;
+            document.getElementById('edit-struktur-nip').value = s.nip || '';
+        };
+
+        window.deleteStrukturMember = async function(id) {
+            if (isFirebaseConnected && currentUser && db) {
+                try {
+                    await deleteDoc(getPublicDoc('struktur', id));
+                    showToast("Anggota dihapus dari Struktur.", "info");
+                } catch (err) {
+                    showToast("Gagal menghapus: " + err.message, "error");
+                }
+            } else {
+                appState.struktur = appState.struktur.filter(s => s.id !== id);
+                renderStrukturSekolah();
+                renderAdminLists();
+                showToast("Anggota dihapus.", "info");
+            }
+        };
+
+        window.resetStrukturForm = function() {
+            document.getElementById('struktur-form-title').textContent = "Tambah / Edit Pengurus";
+            document.getElementById('edit-struktur-id').value = "";
+            document.getElementById('edit-struktur-nama').value = "";
+            document.getElementById('edit-struktur-jabatan').value = "";
+            document.getElementById('edit-struktur-nip').value = "";
+        };
+
+        // =========================================================================
+        // SISTEM TOAST NOTIFIKASI HALUS (PENGGANTI ALERT)
+        // =========================================================================
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'clay-green' : type === 'error' ? 'clay-pink' : 'clay-blue';
+            const iconClass = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-triangle-exclamation' : 'fa-circle-info';
+
+            toast.className = `${bgClass} px-5 py-3.5 text-sm font-bold flex items-center gap-3 shadow-xl pointer-events-auto transform transition-all duration-300 translate-x-10 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass} text-lg"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-10', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Jalankan Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAllUI();
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
